@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무 지침·공모사업 모아보기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="logo" href="#guides">
+      <span class="logo-mark" aria-hidden="true">§</span>
+      <span class="logo-text">업무 지침·공모사업 모아보기</span>
+    </a>
+    <span class="updated" id="updated"></span>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="메뉴">
+    <button type="button" role="tab" data-tab="guides">업무 지침 <span class="cnt" id="cntGuides"></span></button>
+    <button type="button" role="tab" data-tab="gongmo">공모사업 <span class="cnt" id="cntGongmo"></span></button>
+    <button type="button" role="tab" data-tab="favs">★ 즐겨찾기 <span class="cnt" id="cntFavs"></span></button>
+  </nav>
+</header>
+
+<div class="wrap" id="notice"></div>
+
+<main class="wrap">
+  <!-- 업무 지침 -->
+  <section id="view-guides" class="view" aria-label="업무 지침">
+    <div class="layout">
+      <aside class="side" aria-label="업무 분야">
+        <div class="side-title">업무 분야</div>
+        <div class="fields" id="fieldList"></div>
+      </aside>
+      <div class="content">
+        <div class="filters">
+          <input type="search" id="gq" placeholder="지침·법령 이름으로 찾기 (예: 입찰, 여비, 보조금)" aria-label="지침 검색">
+          <select id="gorg" aria-label="소관 부처"></select>
+          <select id="gsort" aria-label="정렬">
+            <option value="kind">종류순</option>
+            <option value="recent">최근 제·개정순</option>
+            <option value="name">이름순</option>
+          </select>
+          <div class="chips" id="gkind" role="group" aria-label="종류"></div>
+          <label class="check"><input type="checkbox" id="grecent"> 최근 30일 제·개정만</label>
+        </div>
+        <div id="home"></div>
+        <div id="fieldHead"></div>
+        <div id="coreBox"></div>
+        <div class="list-head" id="glistHead">
+          <h3 id="glistTitle"></h3>
+          <button type="button" class="btn-sub" id="gcsv">엑셀로 내려받기</button>
+        </div>
+        <ul class="items" id="glist"></ul>
+        <button type="button" class="btn-more" id="gmore" hidden>더 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 공모사업 -->
+  <section id="view-gongmo" class="view" aria-label="공모사업" hidden>
+    <div class="filters">
+      <input type="search" id="pq" placeholder="공모사업 찾기 (예: 도시재생, 빈집, 돌봄)" aria-label="공모 검색">
+      <select id="porg" aria-label="소관 부처"></select>
+      <select id="pfield" aria-label="업무 분야"></select>
+      <select id="pyear" aria-label="사업연도"></select>
+      <select id="psort" aria-label="정렬">
+        <option value="deadline">마감 임박순</option>
+        <option value="recent">최근 시작순</option>
+      </select>
+      <div class="chips" id="pstatus" role="group" aria-label="접수 상태"></div>
+    </div>
+    <div class="list-head">
+      <h3 id="plistTitle"></h3>
+      <button type="button" class="btn-sub" id="pcsv">엑셀로 내려받기</button>
+    </div>
+    <div class="cards" id="plist"></div>
+    <button type="button" class="btn-more" id="pmore" hidden>더 보기</button>
+  </section>
+
+  <!-- 즐겨찾기 -->
+  <section id="view-favs" class="view" aria-label="즐겨찾기" hidden>
+    <div class="list-head"><h3>내 업무 지침</h3></div>
+    <ul class="items" id="favGuides"></ul>
+    <div class="list-head"><h3>관심 공모사업</h3></div>
+    <div class="cards" id="favGongmo"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>공개된 정부 자료를 모아 보여주는 길잡이예요. <strong>업무 판단은 반드시 법제처·공고 원문으로 확인하세요.</strong></p>
+    <p>자료: 법제처 국가법령정보센터 · 공공데이터포털(기획예산처 국고보조금 공모사업) · 직접 추가 자료</p>
+  </div>
+</footer>
+
+<script src="data/meta.js"></script>
+<script src="data/guides.js"></script>
+<script src="data/gongmo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
